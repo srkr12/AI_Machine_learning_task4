@@ -1,126 +1,80 @@
-# Titanic Dataset - Data Cleaning & Preprocessing
+# Breast Cancer Classification using Logistic Regression
 
-## Overview
+## Project Overview
 
-This project demonstrates the complete process of cleaning and preprocessing the Titanic dataset before using it for Machine Learning. Raw datasets often contain missing values, categorical data, inconsistent formats, and outliers that need to be handled to improve the quality of the data. The goal of this project is to prepare the dataset so that it can be used effectively for further analysis and predictive modeling.
-
----
-
-## Objective
-
-The main objective of this project is to learn and apply common data preprocessing techniques, including:
-
-* Exploring and understanding the dataset
-* Handling missing values
-* Encoding categorical features
-* Scaling numerical features
-* Detecting and handling outliers
-* Creating a clean dataset suitable for Machine Learning
+This project focuses on building a Logistic Regression model to classify breast cancer tumors as either benign or malignant. The dataset was explored, preprocessed, and used to train a machine learning model. The model was then evaluated using different classification metrics to understand its performance.
 
 ---
 
-## Tools and Libraries Used
+## Tools Used
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-learn
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
 
 ---
 
 ## Dataset
 
-The project uses the classic **Titanic Dataset**, which contains information about passengers such as age, gender, passenger class, fare, cabin details, and survival status.
+The project uses the Breast Cancer Wisconsin dataset, which contains different medical measurements of breast cancer tumors. The goal is to predict whether a tumor is **benign (non-cancerous)** or **malignant (cancerous)**.
 
 ---
 
 ## Steps Performed
 
-### 1. Data Exploration
-
-The dataset was first loaded into a Pandas DataFrame. Basic exploration was performed using functions such as:
-
-* `head()`
-* `shape`
-* `info()`
-* `describe()`
-* `isnull().sum()`
-
-This helped in understanding the structure of the dataset, identifying data types, and locating missing values.
-
----
-
-### 2. Handling Missing Values
-
-The missing values were treated as follows:
-
-* Missing values in the **Age** column were replaced using the **median** because it is less affected by extreme values.
-* Missing values in the **Embarked** column were filled using the **mode**, which represents the most frequently occurring value.
-* The **Cabin** column contained a large number of missing values, so it was removed from the dataset.
+- Imported the required libraries.
+- Loaded and explored the dataset.
+- Checked the dataset information and summary statistics.
+- Checked for missing values.
+- Converted the target column into numerical values (if required).
+- Split the dataset into training and testing sets.
+- Standardized the feature values using StandardScaler.
+- Trained a Logistic Regression model.
+- Made predictions on the test data.
+- Evaluated the model using:
+  - Confusion Matrix
+  - Precision
+  - Recall
+  - ROC-AUC Score
+- Plotted the ROC Curve.
+- Performed threshold tuning to compare precision and recall at different decision thresholds.
 
 ---
 
-### 3. Encoding Categorical Features
+## Observations
 
-Since Machine Learning algorithms cannot work directly with text data, categorical columns were converted into numerical values.
-
-* The **Sex** column was encoded using **Label Encoding**.
-* The **Embarked** column was converted using **One-Hot Encoding**.
-
----
-
-### 4. Feature Scaling
-
-The numerical columns **Age** and **Fare** were standardized using **StandardScaler** from Scikit-learn. Feature scaling ensures that numerical features are on a similar scale, which improves the performance of many Machine Learning algorithms.
+- The dataset contains medical features that help classify breast cancer tumors.
+- The Logistic Regression model was able to classify most samples correctly.
+- The confusion matrix showed only a small number of incorrect predictions.
+- The model achieved good precision and recall, indicating reliable classification performance.
+- The ROC Curve stayed well above the diagonal line, showing that the model can effectively distinguish between the two classes.
+- Changing the decision threshold affected the balance between precision and recall, showing the trade-off between these evaluation metrics.
 
 ---
 
-### 5. Outlier Detection and Handling
+## Sigmoid Function
 
-Outliers were visualized using **boxplots** created with Seaborn.
-
-The **Interquartile Range (IQR)** method was used to identify and remove outliers from the **Fare** column. Boxplots were generated before and after removing outliers to compare the results.
-
----
-
-### 6. Saving the Cleaned Dataset
-
-After completing all preprocessing steps, the cleaned dataset was saved as a new CSV file for future use in Machine Learning tasks.
+Logistic Regression uses the **Sigmoid Function** to convert the model's output into a probability value between **0 and 1**. Based on a selected threshold (usually **0.5**), the model decides whether a sample belongs to the benign or malignant class.
 
 ---
 
 ## Project Structure
 
 ```
-Task_one_dataset_processing/
+Task_four_logistic_regression/
 │
-├── Task_one.ipynb
-├── titanic.csv
-├── cleaned_titanic.csv
+├── Task_four.ipynb
+├── data.csv
 ├── README.md
 └── images/
-    ├── boxplot_age.png
-    └── boxplot_fare.png
-    └── boxplot_fare_updated.png
-
+    ├── prediction matrix.png
+    └── roc curve.png
 ```
-
----
-
-## Results
-
-After preprocessing:
-
-* Missing values were successfully handled.
-* Categorical features were converted into numerical format.
-* Numerical features were standardized.
-* Outliers in the Fare column were identified and removed.
-* A clean dataset was generated for further Machine Learning applications.
 
 ---
 
 ## Conclusion
 
-Data preprocessing is one of the most important steps in any Machine Learning workflow. Through this project, I learned how to inspect a dataset, clean missing values, transform categorical data into numerical form, scale numerical features, and identify outliers. These preprocessing techniques help improve data quality and prepare the dataset for building reliable Machine Learning models in future tasks.
+In this project, I learned how to build a Logistic Regression model for a binary classification problem. I explored and prepared the dataset, trained the model, and evaluated its performance using different classification metrics. I also learned how the sigmoid function works, how the ROC curve is used to measure model performance, and how changing the decision threshold affects precision and recall.
